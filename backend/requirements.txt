@@ -11,7 +11,7 @@ torch==2.2.0
 torchaudio==2.2.0
 
 # AI/ML models
-transformers==4.37.2
+transformers==4.53.0
 tokenizers==0.15.1
 # sentencepiece==0.1.99  # Commented out - causes build issues
 
