@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibreMeet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="popup-container">
+      <!-- Header -->
+      <div class="popup-header">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon">🎙️</span>
+            <h1>LibreMeet</h1>
+          </div>
+          <div class="status-indicator" id="status-indicator">
+            <span class="status-dot"></span>
+            <span class="status-text">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="popup-content">
+        <!-- Welcome State -->
+        <div id="welcome-state" class="content-section">
+          <div class="welcome-message">
+            <h2>Welcome to LibreMeet</h2>
+            <p>
+              Join a Google Meet call to start recording and get AI-powered
+              transcripts.
+            </p>
+            <div class="feature-list">
+              <div class="feature-item">
+                <span class="feature-icon">🎯</span>
+                <span>Auto-detects meetings</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">🔒</span>
+                <span>Privacy-first</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">📝</span>
+                <span>AI transcription</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recording State -->
+        <div id="recording-state" class="content-section hidden">
+          <div class="recording-info">
+            <div class="recording-header">
+              <span class="recording-icon">🔴</span>
+              <h3>Recording...</h3>
+            </div>
+            <div class="recording-timer" id="recording-timer">00:00</div>
+            <button id="stop-recording-btn" class="btn btn-danger">
+              Stop Recording
+            </button>
+          </div>
+        </div>
+
+        <!-- Processing State -->
+        <div id="processing-state" class="content-section hidden">
+          <div class="processing-info">
+            <div class="spinner"></div>
+            <h3>Processing Audio...</h3>
+            <p>Generating transcript...</p>
+          </div>
+        </div>
+
+        <!-- Results State -->
+        <div id="results-state" class="content-section hidden">
+          <div class="results-header">
+            <h3>Meeting Transcript</h3>
+            <div class="results-actions">
+              <button id="download-btn" class="btn btn-secondary">
+                Download
+              </button>
+              <button id="new-recording-btn" class="btn btn-primary">
+                New Recording
+              </button>
+            </div>
+          </div>
+
+          <!-- Transcript Section -->
+          <div class="transcript-section">
+            <h4>📝 Transcript</h4>
+            <div class="transcript-content" id="transcript-content">
+              <p class="placeholder-text">Transcript will appear here...</p>
+            </div>
+            <button id="show-full-transcript-btn" class="btn btn-text">
+              Show Full Transcript
+            </button>
+          </div>
+
+          <!-- Meeting Details -->
+          <div class="meeting-details">
+            <div class="detail-item">
+              <span class="detail-label">Duration:</span>
+              <span class="detail-value" id="meeting-duration">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Words:</span>
+              <span class="detail-value" id="word-count">--</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Processed:</span>
+              <span class="detail-value" id="processed-time">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="content-section hidden">
+          <div class="error-info">
+            <span class="error-icon">⚠️</span>
+            <h3>Something went wrong</h3>
+            <p id="error-message">
+              An error occurred while processing your recording.
+            </p>
+            <button id="retry-btn" class="btn btn-primary">Try Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="popup-footer">
+        <div class="footer-content">
+          <span class="version">v1.0.0</span>
+          <a href="#" id="settings-link" class="footer-link">Settings</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Transcript Modal -->
+    <div id="transcript-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Full Transcript</h3>
+          <button id="close-modal-btn" class="modal-close">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="full-transcript-content" class="full-transcript"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
