@@ -18,7 +18,7 @@ tokenizers==0.15.1
 # Utilities
 pydantic==2.6.1
 python-dotenv==1.0.1
-requests==2.31.0
+requests==2.32.4
 
 # Optional: GPU support
 # CUDA toolkit should be installed separately if using GPU
